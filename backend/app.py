@@ -32,7 +32,11 @@ app.add_middleware(
 )
 
 # Serve frontend
-app.mount("/", StaticFiles(directory="../frontend", html=True), name="static")
+app.mount("/static", StaticFiles(directory="../frontend", html=True), name="static")
+
+@app.get("/")
+async def serve_frontend():
+    return FileResponse("../frontend/index.html")
 
 manager = ConnectionManager()
 

@@ -12,7 +12,7 @@ load_dotenv()
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
 
-JWT_SECRET = os.getenv("JWT_SECRET", "change_me")
+JWT_SECRET = os.getenv("JWT_SECRET", "1341234")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "43200"))
 ALGORITHM = "HS256"
 
